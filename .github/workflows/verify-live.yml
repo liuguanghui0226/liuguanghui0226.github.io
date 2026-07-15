@@ -1,0 +1,20 @@
+name: Verify public GitHub Pages entry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify root entry and project site
+        run: |
+          root_file=$(mktemp)
+          site_file=$(mktemp)
+          curl --retry 6 --retry-all-errors --retry-delay 3 -fsSL https://liuguanghui0226.github.io/ -o "$root_file"
+          grep -F "https://liuguanghui0226.github.io/gaokao-zhiyuan-site/" "$root_file"
+          curl --retry 6 --retry-all-errors --retry-delay 3 -fsSL https://liuguanghui0226.github.io/gaokao-zhiyuan-site/ -o "$site_file"
+          grep -F "全国高考志愿智能推荐" "$site_file"
