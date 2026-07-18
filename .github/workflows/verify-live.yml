@@ -13,8 +13,11 @@ jobs:
       - name: Verify root entry and project site
         run: |
           root_file=$(mktemp)
+          fallback_file=$(mktemp)
           site_file=$(mktemp)
           curl --retry 6 --retry-all-errors --retry-delay 3 -fsSL https://liuguanghui0226.github.io/ -o "$root_file"
           grep -F "https://liuguanghui0226.github.io/gaokao-zhiyuan-site/" "$root_file"
+          curl --retry 6 --retry-all-errors --retry-delay 3 -sSL https://liuguanghui0226.github.io/not-a-real-page -o "$fallback_file"
+          grep -F "链接路径已自动纠正" "$fallback_file"
           curl --retry 6 --retry-all-errors --retry-delay 3 -fsSL https://liuguanghui0226.github.io/gaokao-zhiyuan-site/ -o "$site_file"
           grep -F "全国高考志愿智能推荐" "$site_file"
